@@ -1,0 +1,29 @@
+/* Open fallbacks (SIL OFL) for the macOS system faces the templates ask for first.
+   The files are not in the repo: run tools/fetch_fonts.py once (it fills web/fonts/).
+   While web/fonts/ is empty the server sends an empty stylesheet instead of this one. */
+@font-face{font-family:"Libre Caslon Text";src:url(fonts/LibreCaslonText.ttf) format("truetype");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Libre Caslon Text";src:url(fonts/LibreCaslonText-Italic.ttf) format("truetype");font-weight:400 700;font-style:italic}
+@font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay.ttf) format("truetype");font-weight:400 900;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay-Italic.ttf) format("truetype");font-weight:400 900;font-style:italic}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/BodoniModa.ttf) format("truetype");font-weight:400 900;font-style:normal}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/BodoniModa-Italic.ttf) format("truetype");font-weight:400 900;font-style:italic}
+@font-face{font-family:"Zilla Slab";src:url(fonts/ZillaSlab-Regular.ttf) format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Zilla Slab";src:url(fonts/ZillaSlab-Bold.ttf) format("truetype");font-weight:700 900;font-style:normal}
+@font-face{font-family:"Zilla Slab";src:url(fonts/ZillaSlab-Italic.ttf) format("truetype");font-weight:400;font-style:italic}
+@font-face{font-family:"Zilla Slab";src:url(fonts/ZillaSlab-BoldItalic.ttf) format("truetype");font-weight:700 900;font-style:italic}
+@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.ttf) format("truetype");font-weight:400 900;font-style:normal}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond.ttf) format("truetype");font-weight:400 800;font-style:normal}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-Italic.ttf) format("truetype");font-weight:400 800;font-style:italic}
+@font-face{font-family:"Pinyon Script";src:url(fonts/PinyonScript-Regular.ttf) format("truetype");font-weight:400 900;font-style:normal}
+@font-face{font-family:"Sorts Mill Goudy";src:url(fonts/SortsMillGoudy-Regular.ttf) format("truetype");font-weight:400 900;font-style:normal}
+@font-face{font-family:"Sorts Mill Goudy";src:url(fonts/SortsMillGoudy-Italic.ttf) format("truetype");font-weight:400 900;font-style:italic}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/LibreBaskerville.ttf) format("truetype");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/LibreBaskerville-Italic.ttf) format("truetype");font-weight:400 700;font-style:italic}
+@font-face{font-family:"Cormorant";src:url(fonts/Cormorant.ttf) format("truetype");font-weight:300 700;font-style:normal}
+@font-face{font-family:"Cormorant";src:url(fonts/Cormorant-Italic.ttf) format("truetype");font-weight:300 700;font-style:italic}
+@font-face{font-family:"Jost";src:url(fonts/Jost.ttf) format("truetype");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Jost";src:url(fonts/Jost-Italic.ttf) format("truetype");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Arvo";src:url(fonts/Arvo-Regular.ttf) format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Arvo";src:url(fonts/Arvo-Bold.ttf) format("truetype");font-weight:700 900;font-style:normal}
+@font-face{font-family:"Arvo";src:url(fonts/Arvo-Italic.ttf) format("truetype");font-weight:400;font-style:italic}
+@font-face{font-family:"Arvo";src:url(fonts/Arvo-BoldItalic.ttf) format("truetype");font-weight:700 900;font-style:italic}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thumbstudio"
+version = "0.1.0"
+description = "A local editor for book thumbnails: 16 canvas templates, drag-to-edit, optional AI design"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["pillow"]
+
+[project.optional-dependencies]
+brain = ["anthropic"]
+frames = ["numpy", "scipy"]
+
+[project.scripts]
+thumbstudio = "thumbstudio.__main__:main"
+
+[tool.setuptools]
+packages = ["thumbstudio", "thumbstudio.adapters"]
+
+[tool.setuptools.package-data]
+thumbstudio = ["web/*.html", "web/*.css", "web/*.js", "web/fonts/*.ttf"]

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<header id="topbar">
+  <button id="book_open" class="btn" type="button" aria-haspopup="dialog">
+    <span id="book_open_thumb"></span>
+    <span class="bkname"><b id="book_open_title">Loading books…</b><small id="book_open_author"></small></span>
+    <span class="chg">Change book</span>
+  </button>
+  <span id="video_line"></span>
+  <select id="book" class="sr-only" tabindex="-1" aria-hidden="true"></select>
+</header>
+<div id="main">
+<div id="left">
+  <details class="section" open>
+  <summary>Design</summary>
+  <div class="body">
+  <div class="field"><label for="template">Template</label>
+  <div class="line"><select id="template">
+    <option value="cinema">A cinema</option>
+    <option value="bigtype">B bigtype</option>
+    <option value="label">C label</option>
+    <option value="yellowback">D yellowback</option>
+    <option value="periodical">E periodical</option>
+    <option value="triptych">F triptych</option>
+    <option value="playbill">G playbill</option>
+    <option value="vignette">H vignette</option>
+    <option value="card">I card</option>
+    <option value="linocut">J linocut</option>
+    <option value="inksketch">K inksketch</option>
+    <option value="frame">L frame (binding plate)</option>
+    <option value="chapbook">M chapbook</option>
+    <option value="deco">N deco</option>
+    <option value="cigcard">O cigcard</option>
+    <option value="lantern">P lantern</option>
+    <optgroup id="tpl_group" label="Your templates"></optgroup>
+  </select><button id="tpl_open" class="btn" type="button" aria-haspopup="dialog">Gallery…</button></div>
+  </div>
+  <div class="line" id="frame_row" hidden><select id="frame_plate" aria-label="Frame plate"></select><button id="frame_new" class="btn" type="button">New frame for this book</button></div>
+  <div class="think">
+  <div class="field" id="think_ctl"><label for="brain">Think for me <small>(designs a new template for this book)</small></label>
+  <div class="line"><select id="brain"></select><button id="think" class="btn" type="button">Think</button><button id="tpl_keep" class="btn" type="button" hidden>Keep as template</button></div></div>
+  <div class="field" id="note_field"><label for="note">Note for the brain (optional)</label><input id="note" type="text" placeholder="e.g. use the ghost scene"></div>
+  <div id="why"></div>
+  </div>
+  <div class="cols">
+    <div class="field"><label for="c_ground">Ground</label><input type="color" id="c_ground"></div>
+    <div class="field"><label for="c_accent">Accent</label><input type="color" id="c_accent"></div>
+    <div class="field"><label for="c_text">Text</label><input type="color" id="c_text"></div>
+  </div>
+  <div class="field"><label for="preset">Colour preset</label>
+  <div class="line"><select id="preset"><option value="">— colour preset —</option></select><button id="randomize" class="btn" type="button">Random colours</button></div></div>
+  <button id="cols_reset" class="btn" type="button">Template colours</button>
+  </div>
+  </details>
+
+  <details class="section" open>
+  <summary>Text</summary>
+  <div class="body">
+  <div class="field"><label for="title_lines">Title (one line per row)</label>
+  <textarea id="title_lines" rows="2"></textarea></div>
+  <div class="field"><label for="author">Author</label>
+  <input id="author" type="text"></div>
+  <div class="field"><label for="kicker">Periodical top line</label>
+  <input id="kicker" type="text" value=""></div>
+  </div>
+  </details>
+
+  <details class="section" open>
+  <summary>Type</summary>
+  <div class="body">
+  <div class="field"><label for="title_font">Title font</label><select id="title_font"></select></div>
+  <div class="field"><label for="author_font">Author font</label><select id="author_font"></select></div>
+  <div class="field"><label for="shadow">Shadow</label>
+  <select id="shadow"><option value="own">template's own</option><option value="none">none</option><option value="soft">soft</option><option value="hard">hard</option></select></div>
+  <div class="field"><label for="shadow_col">Shadow colour</label><input type="color" id="shadow_col" value="#000000"></div>
+  <div class="field inline"><label for="shadow_size">Shadow size</label><input type="range" id="shadow_size" min="0" max="100" step="1" value="40"><output id="shadow_size_v" for="shadow_size"></output></div>
+  <div class="field inline"><label for="outline_w">Outline</label><input type="range" id="outline_w" min="0" max="24" step="1" value="0"><output id="outline_w_v" for="outline_w"></output></div>
+  <div class="field"><label for="outline_col">Outline colour</label><input type="color" id="outline_col" value="#000000"></div>
+  </div>
+  </details>
+
+  <details class="section" open>
+  <summary>Picture</summary>
+  <div class="body">
+  <div id="slots"></div>
+  <button id="stills_open" class="btn" type="button">Choose picture…</button>
+  <div class="field"><label for="tone">Picture tone</label>
+  <select id="tone"><option value="auto">picture: as the template draws it</option><option value="colour">picture: colour</option><option value="grey">picture: greyscale</option></select></div>
+  <div id="sliders"></div>
+  <button id="reset" class="btn ghost" type="button">Reset</button>
+  </div>
+  </details>
+
+  <details class="section" id="seal_section" hidden>
+  <summary>Seal</summary>
+  <div class="body">
+  <label class="check"><input type="checkbox" id="seal"> <span id="seal_label">Seal</span></label>
+  <div class="field"><label for="seal_where">Position</label>
+  <select id="seal_where"><option value="top-right">seal top right</option><option value="top-left">seal top left</option><option value="bottom-left">seal bottom left</option><option value="bottom-right">seal bottom right (above the time)</option></select></div>
+  <div class="field"><label for="seal_style">Style</label>
+  <select id="seal_style"><option value="match">seal: match the template</option><option value="classic">seal: classic gold</option></select></div>
+  </div>
+  </details>
+
+
+</div>
+
+<div id="right">
+  <div id="stage">
+    <canvas id="canvas" width="2560" height="1440"></canvas>
+    <canvas id="overlay" width="2560" height="1440"></canvas>
+  </div>
+  <div class="toolbar">
+    <button id="save" class="btn primary" type="button">Save JPG</button>
+    <button id="undo" class="btn" type="button" disabled aria-label="Undo" title="Undo (Cmd/Ctrl-Z)">↶</button>
+    <button id="redo" class="btn" type="button" disabled aria-label="Redo" title="Redo (Cmd/Ctrl-Shift-Z)">↷</button>
+    <button id="enhance" class="btn" type="button" disabled hidden title="Save first, or click a saved one">Enhance</button>
+    <button id="yt_set" class="btn danger-outline" type="button" disabled hidden title="Save first, or click a saved one">Publish…</button>
+    <label class="check"><input type="checkbox" id="safe"> Show safe areas</label>
+    <button id="draft_discard" class="btn ghost" type="button" hidden>Discard draft</button>
+  </div>
+  <small id="off_why" hidden></small>
+  <div class="statuses">
+    <div class="status" role="status"><span id="msg"></span></div>
+    <div class="status" role="status"><span id="enh_msg"></span></div>
+    <div class="status" role="status"><span id="yt_msg"></span></div>
+  </div>
+  <div class="below">
+    <div><h2>At phone size</h2><div id="previews">
+      <div class="pv"><small>Search</small><canvas id="pv_search" width="360" height="202"></canvas></div>
+      <div class="pv"><small>Home</small><canvas id="pv_home" width="246" height="138"></canvas></div>
+      <div class="pv"><small>Sidebar</small><canvas id="pv_sidebar" width="168" height="94"></canvas></div>
+    </div></div>
+    <div><h2>Saved</h2><div id="saved"></div></div>
+  </div>
+  <section id="takes_section" hidden>
+    <h2>New pictures</h2>
+    <div id="flow_takes"></div>
+  </section>
+</div>
+</div>
+
+<div id="sv_menu" popover="auto" role="menu" aria-label="Saved image actions"></div>
+<aside id="logs" hidden>
+  <button id="logs_toggle" class="btn ghost" type="button" aria-expanded="false" aria-controls="flow_status"><b>Logs</b><span id="logs_line" role="status"></span></button>
+  <pre id="flow_status" hidden></pre>
+</aside>
+
+<dialog id="stills_dlg" aria-label="Choose a picture">
+  <header><h2 id="stills_title">Choose picture 1</h2><button id="stills_close" class="btn ghost" type="button">Close</button></header>
+  <div class="pick">
+    <div id="stills"></div>
+    <aside class="newart" id="newart" aria-label="New picture" hidden>
+      <h3>New picture</h3>
+      <button id="newstill" class="btn primary" type="button" hidden>New picture from the book</button>
+      <div id="art_box" class="field" hidden>
+      <label for="flow_prompt">Describe a picture</label>
+      <textarea id="flow_prompt" rows="5" placeholder="A 16:9 painting, no lettering"></textarea>
+      <label class="check"><input type="checkbox" id="flow_ref" checked> attach the current still as reference</label>
+      <button id="flow_go" class="btn" type="button">Generate picture</button>
+      </div>
+      <div id="art_takes"></div>
+    </aside>
+  </div>
+</dialog>
+
+<dialog id="tpl_dlg" aria-label="Template gallery">
+  <header><h2>Choose a template</h2><button id="tpl_close" class="btn ghost" type="button">Close</button></header>
+  <div id="tpl_grid"></div>
+</dialog>
+
+<dialog id="book_dlg" aria-labelledby="book_dlg_title">
+  <header><h2 id="book_dlg_title">Choose a book</h2><input id="book_q" type="search" autofocus placeholder="Search title or author" aria-label="Search books"><button id="book_close" class="btn ghost" type="button">Close</button></header>
+  <div id="book_grid"></div>
+</dialog>
+
+<script src="/templates.js"></script>
+<script src="/editor.js"></script>
+</body>
+</html>
